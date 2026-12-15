@@ -1,0 +1,3 @@
+.rec/
+output/test_*.jpg
+__pycache__/
