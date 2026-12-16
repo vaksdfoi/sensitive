@@ -78,16 +78,16 @@ window.__step=()=>{const t=performance.now();for(const a of document.getAnimatio
  for(let i=0;i<60&&!pg.url().includes('card2');i++){await frame()}
  await nav;await pg.waitForLoadState('load');
  await pg.waitForFunction(()=>window.__rec&&window.__rec.lay,null,{timeout:30000,polling:200}).catch(()=>{});
- for(let i=0;i<20;i++){await pg.waitForTimeout(150);if(await ev(()=>!!window.__rec))break}
+ for(let i=0;i<300;i++){await pg.waitForTimeout(200);if(await ev(()=>!!(window.__rec&&__rec.lay&&__rec.lay.grid&&__rec.lay.verify)).catch(()=>false))break}
  await pg.waitForTimeout(1500);
  console.log('card2 at frame',st.f,new Date().toISOString());
  // ---- 카드2 ----
  await hold(36);
  const G=await ev(()=>__rec.lay.grid);
- for(const [i,j] of [[1,0],[0,1],[2,1],[1,2]]){                                  // 아무 칸 4개
+ for(const [i,j,w] of [[1,0,10],[2,0,22],[2,0,14],[0,1,10],[2,1,10],[1,2,10]]){ // 아무 칸 4개 (2,0은 체크했다가 망설이고 취소)
   [x,y]=await ev(([i,j,G])=>__rec.px(G.x+i*(G.t+G.gap)+G.t*.5,G.y+j*(G.t+G.gap)+G.t*.42),[i,j,G]);
-  await move(x,y,12);await click(10)}
- console.log('checked',await ev(()=>__rec.on()));
+  await move(x,y,12);await click(w)}
+ console.log("checked",await ev(()=>__rec.on()),pg.url());
  const V=await ev(()=>__rec.lay.verify);
  [x,y]=await ev(V=>__rec.px(V.x+V.w/2,V.y+V.h/2),V);await move(x,y,14);await click(0);  // VERIFY
  for(let i=0;i<30*14&&!(await ev(()=>document.documentElement.classList.contains('bsod')));i++)await frame();
