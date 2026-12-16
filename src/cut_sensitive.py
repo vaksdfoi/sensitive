@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """카드1 SENSITIVE 글자 사이 보라색 배경 잘라내기 (y2k-card 폴더에서: python src/cut_sensitive.py)
-원본(자르기 전) src/intermediate/sensitive_before_cut.png → site/sensitive.png
+원본(자르기 전) src/intermediate/sensitive_before_cut.png → src/intermediate/sensitive_cut_noglow.png (그다음 glow_sensitive.py 가 site/sensitive.png 를 만듦)
 1) 글자 띠(불투명 덩어리)에서 GrabCut 으로 글자만 남김(보라 배경색 153,85,134 근처는 배경)
 2) 가장자리 다듬기 + 손으로 지우는 곳(keep[...]=0 줄) + 띠 바깥 장식(별, 하트, 물방울 등)은 그대로
 확인용 그림: src/intermediate/sens_cut/cut_*.jpg"""
@@ -66,6 +66,6 @@ newa=a.copy()
 inside=ext>0
 newa[inside]=np.maximum(soft[inside],a[inside]*deco[inside])
 out=im.copy();out[...,3]=np.clip(newa*255,0,255)
-Image.fromarray(out.astype(np.uint8)).save(os.path.join(os.path.dirname(D.rstrip('/')),'..','..','site','sensitive.png'))
+Image.fromarray(out.astype(np.uint8)).save(os.path.join(os.path.dirname(D.rstrip('/')),'sensitive_cut_noglow.png'))
 for name,col in [('dark',(40,40,40)),('green',(0,140,0)),('blue',(30,90,210))]:
     bg=Image.new('RGBA',out.shape[1::-1],col+(255,));bg.alpha_composite(Image.fromarray(out.astype(np.uint8)));bg.convert('RGB').save(D+f'cut_{name}.jpg')
