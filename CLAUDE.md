@@ -47,6 +47,7 @@ python -m http.server 8000
 - 문지르면 모든 층이 말랑하게 눌림(셰이더, 눌린 자국은 서서히 복구). 아이콘·디카 위에서는 눌림 대신 손가락 커서
 - 잡아당기면 회전, 놓으면 관성 후 가까운 면(앞/뒤)으로 돌아옴. 마우스 위치 따라 살짝 기울어짐
 - 아이콘 클릭 반응: 다마고치 얼굴 바뀜 / CD 회전 / 외계인 눈 깜빡 / 로딩 게이지 차고 Complete! / 편지 하트 / 나비 날아갔다 옴 / 헤드셋 음표(소리 없음)
+- SENSITIVE 글자 사이 보라색 배경은 잘라냄(글자 사이로 카드 배경이 보임, 띠 바깥 별·하트·물방울은 그대로). src/cut_sensitive.py (원본 src/intermediate/sensitive_before_cut.png → site/sensitive.png, 손으로 지우는 곳은 keep[...]=0 줄)
 - SENSITIVE 글자는 계속 흔들림(index.html 의 wobble('sensitive',t), 동작 줄이기 설정이면 멈춤. 바꾸기 전: src/index_card1_before_wobble.html)
 - 디카 클릭: 화면 하얀 플래시 + 액정에 snap.jpg 3초
 - 위 문구(ぎゅっと押してみて, 안내)와 아래 버튼 4개는 사용자 요청으로 카드1·2 모두 삭제함(지금은 카드만 있음, 뒷면은 잡아 돌려서 봄). 삭제 전: src/index_card1_before_nobuttons.html, card2/src/index_before_nobuttons.html
@@ -110,7 +111,7 @@ bg_blue_y2k_old.png / bg_purple_old.png(예전에 쓰던 배경)
 - 왼쪽 아래 뉴스 자막 박스(caption.png): 위 흰 줄 'Hanni, 22歳', 아래 파란 박스 '時々、私と世界が / 戦っているような気がするんです'. export2.py 의 CAP_NAME, CAP_LINES 로 수정. 글꼴 M PLUS 1p
 - 앞면 형식(지금): 이미지 고르기 캡차 화면. 위 파란 칸 'Click anywhere / Trust your instincts' + 오른쪽 작은 그림(아래 그림 칸 사진 = 하늘 배경+인물을 작게. 예전 고양이 사진은 카드1 디카 액정으로 감), 가운데 3x3 그림 칸(배경·인물이 칸으로 나뉨, 제목·자막은 칸 위에 그대로), 아래 줄 새로고침/헤드폰/정보 아이콘 + VERIFY 버튼(워크맨에 안 가리게 x=440). 워크맨은 칸과 상관없이 맨 위 그대로
 - I GIVE UP! 글씨(giveup.png): 분홍 버블 크롬, 인물 오른쪽 머리에 -14도 비스듬히(오른쪽이 내려감), z 0.09(자막·워크맨 아래), 카드1 SENSITIVE 처럼 계속 흔들림(wobble('giveup',t)). 지금 그림은 빛번짐 버전 src/uploads/giveup_text2.webp → src/cut_giveup2.py(회색 배경 빼고 빛번짐은 반투명으로 남김) → intermediate/giveup2_cut.png. 예전 그림 giveup_text.webp / cut_giveup.py. 위치·크기는 export2.py 의 GU_W,GU_ANG,GU_CX,GU_CY. 넣기 전: card2/src/export2_before_giveup.py, card2/src/index_before_giveup.html
-- VERIFY: 칸을 1개 이상 체크하고 누르면 버튼이 눌린 모양(진한 파랑, 살짝 작아짐)이 되고, 2초 뒤 에러 창(error.png, 원본 src/uploads/error_window.jpg)이 카드 뒤에 1개 → 2개 → 4개 → 8개 → 16개 → 28개로 점점 빨리 뜨다가(index.html 의 groups, gaps 숫자) 배경이 블루스크린(bsod.jpg, 원본 src/uploads/bsod.jpg)으로 바뀜(html.bsod). 체크 없이 누르면 아무 일 없음. 새로고침하면 원래대로. 클릭 영역은 LAY.verify
+- VERIFY: 칸을 1개 이상 체크하고 누르면 버튼이 눌린 모양(진한 파랑, 살짝 작아짐)이 되고, 2초 뒤 에러 창(error.png, 원본 src/uploads/error_window.jpg)이 카드 뒤에 1개 → 1초 뒤 2·3개 → 그다음부터는 끊김 없이 쭉 빨라지며(간격 x0.87씩, 최소 25ms) 모두 59개 뜨다가(index.html verify() 의 times, dt. 예전 묶음식 1·2·4·8·16·28 은 card2/src/index_before_errorflow.html) 배경이 블루스크린(bsod.jpg, 원본 src/uploads/bsod.jpg)으로 바뀜(html.bsod). 체크 없이 누르면 아무 일 없음. 새로고침하면 원래대로. 클릭 영역은 LAY.verify
 - 칸 체크: 3x3 칸을 누르면 흰 테두리+옅은 파랑+왼쪽 위 파란 체크, 다시 누르면 해제. index.html 의 tiles/tileAt/updTiles. 칸 위치는 LAY.grid (export2.py 가 넣음). 체크 넣기 전 백업: card2/src/export2_before_tilecheck.py, card2/src/index_before_tilecheck.html
 - 캡차 전 버전 스크립트: card2/src/export2_before_captcha.py (오른쪽 흰 세로띠 SONY NW-S615F 는 캡차 형식에서 빠짐)
 - 뒷면: 검정 바탕 + 가운데 무지개 꽃(site/back_flower.png) + 아래 글자 로고(site/back_logo.png). index.html 의 drawBack 에서 그림. 카드 옆면(두께)도 검정 광택(edgeMat, 바꾸기 전: card2/src/index_before_blackedge.html). 원본 src/uploads/back_flower.jpg, back_logo.jpg

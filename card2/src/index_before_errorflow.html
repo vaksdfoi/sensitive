@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>카드2 ON REPEAT</title>
+<meta name="claude:search" content="카드2. 이미지 고르기 캡차 화면처럼 꾸민 Y2K 3D 카드. 위 파란 칸에 Click anywhere / Trust your instincts, 아래 3x3 칸에 하늘·언덕 배경과 인물 사진, 파란 크롬 SONY 제목과 敏感なMP3, 일본 뉴스 자막 박스, 맨 아래 VERIFY 버튼. 두께와 광택이 있는 파란 워크맨 NW-S615F가 맨 위에 있고, 누르면 액정에 카드1의 작은 사진이 뜬 뒤 하얀 플래시와 함께 카드1로 넘어간다. 3x3 칸을 누르면 캡차처럼 흰 테두리와 파란 체크 표시가 붙고, 다시 누르면 풀린다. 위 파란 칸 오른쪽에는 헤드폰 쓴 아기 고양이 사진. 뒷면은 검정 바탕에 무지개 꽃 그림과 무지개 글자 로고. 인물 오른쪽 머리 위에 분홍 버블 크롬 글씨 I GIVE UP! (분홍·파랑 빛번짐) 이 비스듬히 붙어 계속 흔들흔들 움직인다. 카드 옆면(두께)은 검정 광택. 잡아 돌리면 뒷면을 볼 수 있다. 칸을 체크하고 VERIFY를 누르면 버튼이 눌리고 2초 뒤부터 Error 창이 카드 뒤 화면 여기저기에 1개, 2개, 4개… 점점 빨리 잔뜩 뜨다가 배경이 블루스크린으로 바뀐다. 카드는 Windows Media Player 창 안에서 재생되는 것처럼 보이고, 아래 재생 버튼을 누르면 소리 없이 재생되는 모션(일시정지 버튼, 움직이는 재생바, 재생 시간)이 나온다. 플레이어 화면은 회색. 페이지 배경은 아이콘(선명한 글자 이름)과 실제 시간이 나오는 작업표시줄이 있는 푸른 하늘·초록 언덕 바탕화면. 잡아 돌리면 뒷면을 볼 수 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Audiowide&family=M+PLUS+Rounded+1c:wght@700;800&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#eaf6ff;--cyan:#8ff3ff;--pink:#ffb3ec;--lime:#d8ff3d;--navy:#0b1f7a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.5 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip;
+background:#b4b6df;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px 12px 22px;min-height:100svh}
+body::before,body::after,#sweep{content:"";position:fixed;inset:-18%;pointer-events:none;background:url(bg.jpg) center/cover no-repeat;will-change:transform}
+/* 페이지 배경·작업표시줄·미디어 플레이어 창은 xp.css / xp.js */
+body::before{z-index:-3;animation:gA 16s ease-in-out infinite alternate}
+body::after{z-index:-2;opacity:.5;mix-blend-mode:screen;animation:gB 21s ease-in-out infinite alternate}
+#sweep{z-index:-1;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.0) 42%,rgba(255,255,255,.55) 49%,rgba(200,230,255,.35) 52%,transparent 60%);mix-blend-mode:soft-light;animation:gS 7s linear infinite}
+@keyframes gA{0%{transform:translate(-4%,-2%) rotate(-3deg) scale(1.02)}50%{transform:translate(3%,3%) rotate(2deg) scale(1.1)}100%{transform:translate(5%,-3%) rotate(4deg) scale(1.05)}}
+@keyframes gB{0%{transform:scaleX(-1) translate(6%,5%) rotate(10deg) scale(1.15)}50%{transform:scaleX(-1) translate(-4%,-2%) rotate(-6deg) scale(1.05)}100%{transform:scaleX(-1) translate(2%,-6%) rotate(4deg) scale(1.2)}}
+@keyframes gS{0%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="xp.css">
+</head>
+<body>
+<style>
+h1{margin:0;font:800 clamp(28px,6.4vw,46px)/1.05 "M PLUS Rounded 1c",sans-serif;letter-spacing:.02em;
+background:linear-gradient(180deg,#fff 0%,#e3ebf8 42%,#8e9cc0 50%,#c8d6f2 56%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+filter:drop-shadow(0 3px 0 #2a3f9a) drop-shadow(0 8px 16px rgba(0,10,60,.5))}
+.hint{margin:0;font-weight:700;font-size:14px;color:#dff3ff;padding:5px 14px;border-radius:999px;
+background:rgba(10,30,120,.35);border:1px solid rgba(160,230,255,.55);box-shadow:inset 0 0 12px rgba(143,243,255,.25)}
+.stage{position:relative;z-index:2;width:min(96vw,640px,calc((100svh - 40px)*.86));aspect-ratio:6/7}
+.stage canvas,.stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage canvas{touch-action:none;cursor:grab}
+.stage canvas.drag{cursor:grabbing}
+.stage img{object-fit:contain;padding:9% 12% 3%}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;border-radius:24px}
+#flash.go{animation:fl .5s ease-out}
+@keyframes fl{0%{opacity:.95}100%{opacity:0}}
+</style>
+<div id="sweep"></div>
+<div id="wmp"><div class="wt"><img src="wmp/top.png" alt=""><span class="np" aria-live="polite"></span></div><div class="wm"><div class="stage" id="stage"><img id="fallback" src="y2k.jpg" alt="Click anywhere / Trust your instincts SONY 敏感なMP3 I GIVE UP! Y2K カード"><canvas id="cv"></canvas><div id="flash"></div></div></div><div class="wb"><img class="bg" src="wmp/bot.png" alt=""><img class="th" src="wmp/thumb.png" alt=""><button id="wplay" type="button" aria-label="再生"></button><button id="wstop" type="button" aria-label="停止"></button></div></div>
+
+<style>
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;max-width:640px}
+.btn{position:relative;font:800 15px "M PLUS Rounded 1c",sans-serif;letter-spacing:.04em;color:#13246e;min-height:46px;padding:0 22px 0 40px;border-radius:999px;cursor:pointer;
+border:2px solid transparent;
+background:
+ linear-gradient(180deg,#ffffff 0%,#e9eff9 38%,#9fadcc 50%,#d3def3 60%,#f7faff 100%) padding-box,
+ linear-gradient(120deg,var(--pink),var(--cyan),#e2ff9e,#c2b5ff,var(--pink)) border-box;
+box-shadow:0 4px 0 #23348f,0 10px 22px rgba(0,10,70,.45),inset 0 2px 0 rgba(255,255,255,.9);
+transition:transform .12s,box-shadow .12s,filter .2s}
+.btn::before{content:"";position:absolute;left:14px;top:50%;width:16px;height:16px;transform:translateY(-50%);
+background:conic-gradient(from 0deg,var(--pink),var(--cyan),#e2ff9e,#c2b5ff,var(--pink));
+clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.btn::after{content:"";position:absolute;left:18px;right:18px;top:5px;height:9px;border-radius:999px;background:linear-gradient(rgba(255,255,255,.95),rgba(255,255,255,0));pointer-events:none}
+.btn:hover{filter:brightness(1.05) drop-shadow(0 0 8px rgba(143,243,255,.8))}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #23348f,0 4px 10px rgba(0,10,70,.4),inset 0 2px 0 rgba(255,255,255,.9)}
+.btn:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.btn[aria-pressed=true]{color:#0b2a12;background:
+ linear-gradient(180deg,#fbffe8 0%,#e8ff9e 40%,#a8d93a 50%,#d8ff7a 60%,#f6ffd9 100%) padding-box,
+ linear-gradient(120deg,var(--pink),var(--cyan),#e2ff9e,#c2b5ff,var(--pink)) border-box}
+</style>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="xfade" aria-hidden="true"></div>
+<style>#xfade{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60;transition:opacity .22s ease}#xfade.on{opacity:1}</style>
+<script>
+{// 카드 사이 이동: 하얀 플래시로 덮고 넘어가고, 도착한 쪽은 하얀 화면에서 밝아짐
+const x=document.getElementById('xfade');
+if(location.hash==='#flash'){x.style.transition='none';x.classList.add('on');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{x.style.transition='opacity .45s ease';x.classList.remove('on');try{history.replaceState(null,'',location.pathname)}catch(e){}}))}
+let going=false;
+window.__goCard=(url,delay)=>{if(going)return;going=true;setTimeout(()=>{x.classList.add('on');setTimeout(()=>{if(window.__xpSave)window.__xpSave();location.href=url+'#flash'},230)},delay)};
+}
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const NEXT_CARD='../index.html';   // 카메라/워크맨 누르면 넘어갈 카드
+const LAY={"W": 1080, "H": 1440, "layers": [{"id": "person", "file": "person.png", "x": 34, "y": 345, "w": 753, "h": 955, "z": 0.05}, {"id": "title", "file": "title.png", "x": 39, "y": 295, "w": 380, "h": 167, "z": 0.07}, {"id": "caption", "file": "caption.png", "x": 48, "y": 1097, "w": 664, "h": 197, "z": 0.1}, {"id": "walkman", "file": "walkman.png", "x": 702, "y": 1035, "w": 368, "h": 565, "z": 0.12}, {"id": "giveup", "file": "giveup.png", "x": 490, "y": 417, "w": 600, "h": 316, "z": 0.09}], "icons": [], "grid": {"x": 36, "y": 290, "t": 329.3333333333333, "gap": 10}, "verify": {"x": 440, "y": 1339.0, "w": 230, "h": 78}, "lcd": {"cx": 881.0402995034262, "cy": 1204.2485256356656, "w": 166.4, "h": 224.0, "ang": -9}};
+const stage=document.getElementById('stage'),cv=document.getElementById('cv'),fb=document.getElementById('fallback');
+const ok=!!window.THREE&&(()=>{try{return !!cv.getContext('webgl')}catch(e){return false}})();
+if(ok){
+const CW=3,CH=4,T=.11,R=.2,N=48,ASP=CH/CW,PXU=CW/LAY.W;
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(28,1,.1,100);
+const fit=()=>{const r=stage.getBoundingClientRect();renderer.setSize(r.width,r.height,false);cam.aspect=r.width/r.height;
+ const t=Math.tan(THREE.MathUtils.degToRad(14));const dh=(CH*1.2/2)/t,dw=(CW*1.28/2)/(t*cam.aspect);   /* 창 속 여백(예전 1.3/1.4) */cam.position.set(0,0,Math.max(dh,dw));cam.updateProjectionMatrix()};
+const ro=new ResizeObserver(fit);ro.observe(stage);
+const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
+const root=new THREE.Group();scene.add(root);root.position.y=-.2;
+const card=new THREE.Group();root.add(card);
+const loader=new THREE.TextureLoader();
+const texs={};
+const tex=(f,cb)=>{if(texs[f])return texs[f];const t=loader.load(f,cb);t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;texs[f]=t;return t};
+
+// edge
+const edgeMat=new THREE.ShaderMaterial({
+ vertexShader:`varying vec3 vN;varying vec3 vV;varying vec3 vP;void main(){vN=normalize(normalMatrix*normal);vec4 mv=modelViewMatrix*vec4(position,1.);vV=normalize(-mv.xyz);vP=position;gl_Position=projectionMatrix*mv;}`,
+ fragmentShader:`varying vec3 vN;varying vec3 vV;varying vec3 vP;
+ vec3 hue(float t){return .55+.45*cos(6.2832*(t+vec3(0.,.33,.67)));}
+ void main(){vec3 n=normalize(vN);float f=1.-abs(dot(n,vV));float band=dot(n,normalize(vec3(-.3,.8,.5)));
+  vec3 chrome=mix(vec3(.55,.6,.75),vec3(1.),smoothstep(-.2,.6,band));chrome=mix(chrome,vec3(.25,.3,.5),smoothstep(.05,-.25,band)*.6);
+  vec3 col=vec3(.025)+vec3(.16)*smoothstep(.2,.9,band)+vec3(.05)*f;   // 검정 광택
+  float sp=pow(max(dot(reflect(-normalize(vec3(-.4,.6,.7)),n),vV),0.),30.);gl_FragColor=vec4(col+sp*.6,1.);}`});
+const body=new THREE.ExtrudeGeometry(rr(CW-.04,CH-.04,R-.02),{depth:T,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:4,curveSegments:16});
+body.translate(0,0,-T/2);card.add(new THREE.Mesh(body,edgeMat));
+const ZF=T/2+.021;
+
+// shared press uniforms
+const pts=[];for(let i=0;i<N;i++)pts.push(new THREE.Vector3());
+const S={pts:{value:pts},rad:{value:.1},depth:{value:1},asp:{value:ASP},sheen:{value:0}};
+const VS=`uniform mat4 loc;uniform float useCard;varying vec2 vUv;varying vec2 cUv;
+ void main(){vec4 p=loc*vec4(position,1.);cUv=p.xy/vec2(${CW.toFixed(2)},${CH.toFixed(2)})+.5;vUv=useCard>.5?cUv:uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
+const FS=`precision highp float;varying vec2 vUv;varying vec2 cUv;uniform sampler2D tex;uniform vec3 pts[${N}];uniform float rad,depth,asp,sheen,opa;uniform vec2 sz;
+ float H(vec2 q){float k=1.;for(int i=0;i<${N};i++){vec3 t=pts[i];if(t.z<.002)continue;vec2 d=q-t.xy;d.y*=asp;k*=1.-t.z*exp(-dot(d,d)/(rad*rad));}return 1.-k;}
+ void main(){float e=.0025;float h=H(cUv);
+  vec2 gr=vec2(H(cUv+vec2(e,0.))-H(cUv-vec2(e,0.)),H(cUv+vec2(0.,e))-H(cUv-vec2(0.,e)))/(2.*e);
+  vec2 off=gr*rad*rad*.42*depth;off.y/=asp;vec2 o=off*sz;vec2 su=vUv-o;
+  vec4 c0=texture2D(tex,su);if(c0.a<.01)discard;
+  vec3 col=vec3(texture2D(tex,su-o*.07).r,c0.g,texture2D(tex,su+o*.07).b);
+  vec3 n=normalize(vec3(gr*rad*.9*depth,1.));vec3 L=normalize(vec3(-.55,.65,.75));
+  float dif=dot(n,L)-L.z;col*=1.+dif*.7;col*=1.-h*.1*depth;
+  float sp=pow(max(reflect(-L,n).z,0.),60.)*smoothstep(.02,.15,length(gr*rad));
+  col+=vec3(1.,.97,1.)*sp*.4+vec3(.95,.97,1.)*pow(max(dif,0.),2.)*.25;
+  float s=cUv.x*.8+cUv.y*.6-sheen;col+=(.5+.5*cos(6.2832*(cUv.y*1.5+sheen+vec3(0.,.33,.67))))*exp(-s*s*40.)*.16;
+  gl_FragColor=vec4(clamp(col,0.,1.),c0.a*opa);}`;
+const mkMat=(t,mesh,sz,useCard,transparent)=>{const u=Object.assign({},S,{tex:{value:t},loc:{value:mesh.matrix},useCard:{value:useCard?1:0},sz:{value:new THREE.Vector2(sz[0],sz[1])},opa:{value:1}});
+ const m=new THREE.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:FS,transparent:!!transparent,depthWrite:!transparent});return m};
+
+// base front
+const front=new THREE.Mesh(new THREE.ShapeGeometry(rr(CW,CH,R),24));front.position.z=ZF;card.add(front);
+front.material=mkMat(tex('base.jpg',()=>{fb.style.visibility='hidden'}),front,[1,1],true,false);
+
+// layers + icons
+const meshes={},inter=[];
+const addLayer=(L,kind)=>{const w=L.w*PXU,h=L.h*PXU;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h));
+ m.position.set((L.x+L.w/2)*PXU-CW/2,CH/2-(L.y+L.h/2)*PXU,ZF+L.z);
+ m.material=mkMat(tex(L.file),m,[CW/w,CH/h],false,true);m.renderOrder=Math.round(L.z*1000);
+ m.userData={id:L.id,kind,base:m.position.clone(),file:L.file,var:L.var||{},w,h};card.add(m);meshes[L.id]=m;
+ if(kind==='icon'||L.id==='walkman')inter.push(m);
+ for(const k in (L.var||{}))tex(L.var[k]);return m};
+LAY.icons.forEach(L=>addLayer(L,'icon'));
+LAY.layers.forEach(L=>addLayer(L,'layer'));
+// LCD overlay: 재생 화면 (워크맨 누르면 4초)
+const lcd=LAY.lcd;const lc=document.createElement('canvas');lc.width=256;lc.height=Math.round(256*lcd.h/lcd.w);
+const lcdTex=new THREE.CanvasTexture(lc);lcdTex.minFilter=THREE.LinearFilter;lcdTex.generateMipmaps=false;
+const snapMat=new THREE.MeshBasicMaterial({map:lcdTex,transparent:true,opacity:0,depthWrite:false});
+const lcdM=new THREE.Mesh(new THREE.PlaneGeometry(lcd.w*PXU,lcd.h*PXU),snapMat);
+lcdM.position.set(lcd.cx*PXU-CW/2,CH/2-lcd.cy*PXU,ZF+.121);lcdM.rotation.z=THREE.MathUtils.degToRad(lcd.ang);lcdM.renderOrder=200;card.add(lcdM);
+const drawLcd=k=>{const g=lc.getContext('2d'),w=lc.width,h=lc.height;
+ const bg=g.createLinearGradient(0,0,0,h);bg.addColorStop(0,'#0a2a12');bg.addColorStop(1,'#020a05');g.fillStyle=bg;g.fillRect(0,0,w,h);
+ g.fillStyle='#d8ff3d';g.fillRect(0,0,w,26);g.fillStyle='#0b3a12';g.font='800 16px "M PLUS Rounded 1c",sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('♪ さいせいちゅう',w/2,14);
+ const ax=w*.18,aw=w*.64,ay=40;const ag=g.createLinearGradient(ax,ay,ax,ay+aw);ag.addColorStop(0,'#6fd0ff');ag.addColorStop(1,'#e8fbff');g.fillStyle=ag;g.fillRect(ax,ay,aw,aw);
+ g.fillStyle='rgba(255,255,255,.95)';[[.35,.4,.16],[.5,.35,.2],[.66,.42,.15],[.3,.7,.1],[.62,.72,.13]].forEach(([x,y,r])=>{g.beginPath();g.arc(ax+aw*x,ay+aw*y,aw*r,0,7);g.fill()});
+ g.save();g.translate(ax+aw/2,ay+aw/2);g.rotate(k*1.5);g.strokeStyle='rgba(216,255,61,.9)';g.lineWidth=3;g.beginPath();g.arc(0,0,aw*.46,0,1.2);g.stroke();g.restore();
+ g.fillStyle='#fff';g.font='800 19px "M PLUS Rounded 1c",sans-serif';g.fillText('青空のもとで',w/2,ay+aw+22);
+ g.fillStyle='#9fe6ff';g.font='14px Audiowide,sans-serif';g.fillText('SONY  WALKMAN',w/2,ay+aw+44);
+ const n=14,bw=(w-40)/n,by=h-46;for(let i=0;i<n;i++){const v=.25+.75*Math.abs(Math.sin(k*(6+i*.7)+i*1.3))*Math.abs(Math.sin(k*2.3+i));
+  const bh=v*(h-(ay+aw+60)-56);const gg=g.createLinearGradient(0,by-bh,0,by);gg.addColorStop(0,'#ffb3ec');gg.addColorStop(.5,'#8ff3ff');gg.addColorStop(1,'#d8ff3d');g.fillStyle=gg;g.fillRect(20+i*bw+2,by-bh,bw-4,bh)}
+ g.fillStyle='rgba(255,255,255,.25)';g.fillRect(20,h-34,w-40,6);g.fillStyle='#d8ff3d';g.fillRect(20,h-34,(w-40)*Math.min(1,.12+k/4*.5),6);
+ g.fillStyle='#fff';g.font='13px Audiowide,sans-serif';g.textAlign='left';const sec=8+Math.floor(k);g.fillText('▶ 00:'+String(sec).padStart(2,'0'),20,h-14);g.textAlign='right';g.fillText('1/4',w-20,h-14);
+ lcdTex.needsUpdate=true};
+drawLcd(0);
+const nextTex=tex('lcd_next.jpg');   // 액정에 뜨는 다음 카드 사진
+
+// 3x3 칸 체크: 캡차처럼 칸을 누르면 흰 테두리 + 파란 체크 (다시 누르면 해제)
+const GR=LAY.grid,tiles=[];
+const ckC=document.createElement('canvas');ckC.width=ckC.height=128;{const g=ckC.getContext('2d');
+ g.fillStyle='#1a73e8';g.beginPath();g.arc(64,64,58,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=6;g.stroke();
+ g.lineWidth=13;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(35,66);g.lineTo(55,86);g.lineTo(94,45);g.stroke()}
+const frC=document.createElement('canvas');frC.width=frC.height=256;{const g=frC.getContext('2d');
+ g.fillStyle='rgba(255,255,255,.96)';g.fillRect(0,0,256,256);const b=22;g.clearRect(b,b,256-2*b,256-2*b);
+ g.fillStyle='rgba(26,115,232,.16)';g.fillRect(b,b,256-2*b,256-2*b)}
+const ckTex=new THREE.CanvasTexture(ckC),frTex=new THREE.CanvasTexture(frC);
+if(GR)for(let j=0;j<3;j++)for(let i=0;i<3;i++){const x0=GR.x+i*(GR.t+GR.gap),y0=GR.y+j*(GR.t+GR.gap),T_=GR.t;
+ const fr=new THREE.Mesh(new THREE.PlaneGeometry(T_*PXU,T_*PXU),new THREE.MeshBasicMaterial({map:frTex,transparent:true,opacity:0,depthWrite:false}));
+ fr.position.set((x0+T_/2)*PXU-CW/2,CH/2-(y0+T_/2)*PXU,ZF+.108);fr.renderOrder=108;card.add(fr);
+ const cs=T_*.24,ck=new THREE.Mesh(new THREE.PlaneGeometry(cs*PXU,cs*PXU),new THREE.MeshBasicMaterial({map:ckTex,transparent:true,opacity:0,depthWrite:false}));
+ ck.position.set((x0+cs*.5+4)*PXU-CW/2,CH/2-(y0+cs*.5+4)*PXU,ZF+.109);ck.renderOrder=109;card.add(ck);
+ tiles.push({x0,y0,fr,ck,on:false,t:-9})}
+const tileAt=u=>{if(!GR||!u)return -1;const px=u[0]*LAY.W,py=(1-u[1])*LAY.H,s=GR.t+GR.gap;
+ const i=Math.floor((px-GR.x)/s),j=Math.floor((py-GR.y)/s);if(i<0||i>2||j<0||j>2)return -1;
+ if(px-GR.x-i*s>GR.t||py-GR.y-j*s>GR.t)return -1;return j*3+i};
+const updTiles=t=>{for(const c of tiles){const k=Math.min(1,(t-c.t)/.18),v=c.on?k:1-k;
+ c.fr.material.opacity=v;c.ck.material.opacity=v;const p=c.on?1+.35*Math.sin(Math.PI*k)*(1-k*.3):1;c.ck.scale.set(v>0?p:1,v>0?p:1,1)}};
+
+// VERIFY: 칸을 1개 이상 체크하고 누르면 에러 창이 불규칙하게 잔뜩 뜨다가 배경이 블루스크린으로 바뀜
+const VR=LAY.verify;
+const inVerify=u=>{if(!VR||!u)return false;const px=u[0]*LAY.W,py=(1-u[1])*LAY.H;return px>=VR.x&&px<=VR.x+VR.w&&py>=VR.y&&py<=VR.y+VR.h};
+let crashed=false;
+// VERIFY 눌린 모양: 버튼 위에 진한 파랑 '눌린 버튼'을 겹쳐 보였다 뺌
+const vpC=document.createElement('canvas');vpC.width=460;vpC.height=156;{const g=vpC.getContext('2d');
+ g.fillStyle='#1558b8';g.fillRect(0,0,460,156);const sh=g.createLinearGradient(0,0,0,40);sh.addColorStop(0,'rgba(0,0,40,.45)');sh.addColorStop(1,'rgba(0,0,40,0)');g.fillStyle=sh;g.fillRect(0,0,460,40);
+ g.fillStyle='rgba(0,0,40,.25)';g.fillRect(0,0,8,156);g.fillStyle='#e8f0ff';g.font='bold 58px Inter, Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('VERIFY',232,84)}
+const vpTex=new THREE.CanvasTexture(vpC);vpTex.minFilter=THREE.LinearFilter;
+const vpM=VR?new THREE.Mesh(new THREE.PlaneGeometry(VR.w*PXU,VR.h*PXU),new THREE.MeshBasicMaterial({map:vpTex,transparent:true,opacity:0,depthWrite:false})):null;
+if(vpM){vpM.position.set((VR.x+VR.w/2)*PXU-CW/2,CH/2-(VR.y+VR.h/2)*PXU,ZF+.004);vpM.renderOrder=4;card.add(vpM)}
+const vPress=on=>{if(!vpM)return;vpM.material.opacity=on?1:0;const k=on?.96:1;vpM.scale.set(k,k,1)};
+const verify=()=>{if(crashed||!tiles.some(c=>c.on))return;crashed=true;
+ // 에러 창은 카드 뒤에 뜸(카드를 가리지 않음). 2초 뒤 1개 → 2개 → 4개 → 8개 ... 갈수록 빨라짐
+ const box=document.createElement('div');box.style.cssText='position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden';document.body.appendChild(box);
+ const pop=()=>{const im=new Image();im.src='error.png';im.alt='';const w=Math.min(innerWidth*.6,170+Math.random()*150);
+  im.style.cssText=`position:absolute;width:${w}px;left:${Math.random()*(innerWidth-w*.7)-w*.15}px;top:${Math.random()*(innerHeight-w*.45)-w*.1}px;box-shadow:3px 4px 0 rgba(0,0,0,.35);transform:scale(.6);transition:transform .08s`;
+  box.appendChild(im);requestAnimationFrame(()=>{im.style.transform='scale(1)'})};
+ const groups=[[1,0],[2,260],[4,150],[8,80],[16,45],[28,25]],gaps=[2000,1000,750,550,400,300];   // [개수, 개수 사이 간격ms], 묶음 사이 간격ms
+ let t=0;groups.forEach(([n,dt],gi)=>{t+=gaps[gi];for(let i=0;i<n;i++)setTimeout(pop,t+i*dt*(0.7+Math.random()*.6));t+=n*dt});
+ // 블루스크린 직전: 미디어 플레이어 창 닫기(작업표시줄 버튼도 사라짐)
+ setTimeout(()=>{const w=document.getElementById('wmp');if(w)w.classList.add('closing');const tk=document.querySelector('#tbar .tk');if(tk)tk.style.visibility='hidden';
+  setTimeout(()=>{if(w)w.style.display='none'},200)},t+250);
+ setTimeout(()=>{document.documentElement.classList.add('bsod');box.remove()},t+900)};
+
+// alpha maps for precise picking
+const amap={};
+const alphaAt=(m,uv)=>{const f=m.userData.file;let a=amap[f];const img=texs[f]&&texs[f].image;
+ if(!a&&img&&img.width){const c=document.createElement('canvas');c.width=img.width;c.height=img.height;const g=c.getContext('2d');g.drawImage(img,0,0);a=amap[f]={d:g.getImageData(0,0,c.width,c.height).data,w:c.width,h:c.height}}
+ if(!a)return 255;const x=Math.min(a.w-1,Math.max(0,(uv.x*a.w)|0)),y=Math.min(a.h-1,Math.max(0,((1-uv.y)*a.h)|0));return a.d[(y*a.w+x)*4+3]};
+
+// back
+const bc=document.createElement('canvas');bc.width=900;bc.height=1200;
+const backTex=new THREE.CanvasTexture(bc);backTex.minFilter=THREE.LinearFilter;backTex.generateMipmaps=false;
+// 뒷면: 검정 바탕 + 가운데 꽃 그림 + 아래 글자 로고
+const backImg={};['back_flower.png','back_logo.png'].forEach(f=>{const im=new Image();im.onload=()=>drawBack();im.src=f;backImg[f]=im});
+const drawBack=()=>{const g=bc.getContext('2d'),w=bc.width,h=bc.height;
+ g.fillStyle='#000';g.fillRect(0,0,w,h);
+ const fl=backImg['back_flower.png'];if(fl&&fl.complete&&fl.naturalWidth){const s=w*.72;g.drawImage(fl,(w-s)/2,h*.40-s/2,s,s*fl.naturalHeight/fl.naturalWidth)}
+ const lg=backImg['back_logo.png'];if(lg&&lg.complete&&lg.naturalWidth){const lw=w*.78,lh=lw*lg.naturalHeight/lg.naturalWidth;g.drawImage(lg,(w-lw)/2,h*.84-lh/2,lw,lh)}
+ backTex.needsUpdate=true};
+drawBack();
+if(document.fonts){Promise.all([document.fonts.load('150px Audiowide'),document.fonts.load('800 54px "M PLUS Rounded 1c"','青空のもとでさいせいちゅう')]).then(drawBack).catch(()=>{})}
+const backMat=new THREE.ShaderMaterial({uniforms:{tex:{value:backTex},sheen:S.sheen},
+ vertexShader:`varying vec2 vUv;void main(){vUv=position.xy/vec2(${CW.toFixed(2)},${CH.toFixed(2)})+.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+ fragmentShader:`varying vec2 vUv;uniform sampler2D tex;uniform float sheen;void main(){vec3 c=texture2D(tex,vUv).rgb;float s=vUv.x*.8+vUv.y*.6-sheen;c+=(.5+.5*cos(6.2832*(vUv.y*2.+sheen*1.5+vec3(0.,.33,.67))))*exp(-s*s*18.)*.35;gl_FragColor=vec4(c,1.);}`});
+const back=new THREE.Mesh(new THREE.ShapeGeometry(rr(CW,CH,R),24),backMat);back.position.z=-ZF;back.rotation.y=Math.PI;card.add(back);
+
+// ---------- interaction ----------
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();
+const trail=[];const cur={x:.5,y:.5,s:0,tx:.5,ty:.5,in:false,down:false};
+let soft=true,touched=false,t0=performance.now(),last=null;
+const rot={x:0,y:0,vx:0,vy:0,drag:false,px:0,py:0,moved:0,ty:0,hx:0,hy:0,flipping:false};
+const setNdc=e=>{const r=cv.getBoundingClientRect();ndc.set(((e.clientX-r.left)/r.width)*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);rot.hx=ndc.x;rot.hy=ndc.y};
+const hitFront=()=>{const h=ray.intersectObject(front)[0];if(!h)return null;const p=front.worldToLocal(h.point.clone());return[p.x/CW+.5,p.y/CH+.5]};
+const pick=()=>{for(const h of ray.intersectObjects(inter)){if(h.uv&&alphaAt(h.object,h.uv)>40)return h.object}return null};
+let downPick=null;
+cv.addEventListener('pointerdown',e=>{touched=true;setNdc(e);
+ if(inVerify(hitFront()))vPress(true);
+ if(window.__kira&&window.__burst&&ray.intersectObject(card,true).length)window.__burst(e.clientX,e.clientY,true);
+ downPick=pick();
+ rot.drag=true;rot.px=e.clientX;rot.py=e.clientY;rot.moved=0;rot.vx=rot.vy=0;rot.flipping=false;cv.classList.add('drag');
+ try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ const u=hitFront();if(u&&!downPick){cur.tx=cur.x=u[0];cur.ty=cur.y=u[1];cur.in=true;cur.down=true}});
+cv.addEventListener('pointermove',e=>{touched=true;setNdc(e);
+ if(rot.drag){const dx=e.clientX-rot.px,dy=e.clientY-rot.py;rot.px=e.clientX;rot.py=e.clientY;rot.moved+=Math.abs(dx)+Math.abs(dy);
+  if(rot.moved>6){rot.vy=dx*.011;rot.vx=dy*.009;rot.y+=rot.vy;rot.x=Math.max(-1.1,Math.min(1.1,rot.x+rot.vx))}}
+ const over=!rot.drag&&pick();if(e.pointerType==='mouse'&&!rot.drag)cv.style.cursor=(over||tileAt(hitFront())>=0||inVerify(hitFront()))?'pointer':'';
+ const u=hitFront();if(u&&!over&&!(downPick&&rot.moved<=6)){cur.tx=u[0];cur.ty=u[1];cur.in=e.pointerType==='mouse'||cur.down}else cur.in=false});
+const up=e=>{setTimeout(()=>vPress(false),140);const wasClick=rot.drag&&rot.moved<=6;rot.drag=false;cur.down=false;cv.classList.remove('drag');if(e.pointerType!=='mouse')cur.in=false;
+ if(wasClick&&downPick)act(downPick,e);
+ else if(wasClick){const u=hitFront(),k=tileAt(u);if(k>=0){tiles[k].on=!tiles[k].on;tiles[k].t=performance.now()/1000}else if(inVerify(u))verify()}
+ downPick=null};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{downPick=null;up(e)});
+cv.addEventListener('pointerleave',()=>{if(!rot.drag){cur.in=false;rot.hx=rot.hy=0}});
+
+// ---------- icon & camera actions ----------
+const anim={};const now=()=>performance.now()/1000;
+const toScreen=m=>{const v=new THREE.Vector3();m.getWorldPosition(v);v.project(cam);const r=cv.getBoundingClientRect();return[r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height]};
+const setTex=(m,f)=>{m.material.uniforms.tex.value=tex(f);m.userData.file=f};
+const fx=(m,kind,n)=>{if(window.__burst){const[x,y]=toScreen(m);window.__burst(x,y,true,kind,n)}};
+const flash=document.getElementById('flash');
+function act(m,e){const id=m.userData.id;const st=anim[id]={t:now()};
+ if(id==='phone'){fx(m,'heart',8);setTimeout(()=>fx(m,'heart',14),450)}
+ if(id==='sakura'){st.spin=.5;fx(m,'petal',22)}
+ if(id==='heart'){fx(m,'heart',10);setTimeout(()=>fx(m,'heart',18),330)}
+ if(id==='player'){fx(m,'note',10);st.notes=setInterval(()=>fx(m,'note',4),300);setTimeout(()=>clearInterval(st.notes),1500)}
+ if(id==='hourglass'){st.flip=(meshes[id].userData.flips=(meshes[id].userData.flips||0)+1)}
+ if(id==='fish'){[0,300,600,900].forEach(d=>setTimeout(()=>fx(m,'bubble',4),d))}
+ if(id==='clover'){st.spin=.6;setTimeout(()=>fx(m,'spark',26),250)}
+ if(id==='pill'){setTimeout(()=>fx(m,'spark',16),300)}
+ if(id==='walkman'){fx(m,'note',8);st.notes=setInterval(()=>fx(m,'note',3),400);setTimeout(()=>clearInterval(st.notes),3600);if(window.__goCard)window.__goCard(NEXT_CARD,1100)}
+}
+LAY.icons.forEach(L=>{meshes[L.id].userData.fileBase=L.file});
+const wobRM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wobble=(id,t)=>{const m=meshes[id];if(!m||wobRM)return;const b=m.userData.base;   // 글자 흔들림
+ m.rotation.z=.045*Math.sin(t*3.1)+.015*Math.sin(t*7.3);m.position.x=b.x+.012*Math.sin(t*2.3);m.position.y=b.y+.018*Math.sin(t*4.2);
+ const sc=1+.02*Math.sin(t*5.1);m.scale.set(sc,sc,1)};
+const animate=t=>{updTiles(t);wobble('giveup',t);for(const id in anim){const m=meshes[id],st=anim[id],k=t-st.t,b=m.userData.base;
+ m.position.copy(b);m.scale.set(1,1,1);if(id!=='sakura'&&id!=='clover'&&id!=='hourglass')m.rotation.z=0;
+ if(id==='phone'&&k<.9){m.rotation.z=.12*Math.sin(k*70)*(1-k/.9);m.position.x=b.x+.015*Math.sin(k*90)*(1-k/.9)}
+ if(id==='sakura'||id==='clover'){m.rotation.z+=st.spin||0;st.spin*=.97;m.position.z=b.z+.08*Math.min(1,(st.spin||0)*4)}
+ if(id==='heart'&&k<.8){const q=Math.max(0,Math.sin(k/.4*Math.PI))*(k<.8?1:0);m.scale.set(1+.18*q,1+.18*q,1)}
+ if(id==='player'&&k<1.6){const q=Math.abs(Math.sin(k*9))*(1-k/1.6);m.scale.set(1+.1*q,1-.06*q,1)}
+ if(id==='hourglass'){const tgt=st.flip*Math.PI;const q=Math.min(1,k/.8);const e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;m.rotation.z=(st.flip-1)*Math.PI+Math.PI*e;m.position.y=b.y+.12*Math.sin(q*Math.PI)}
+ if(id==='fish'&&k<2.6){const env=Math.sin(Math.min(k/2.6,1)*Math.PI);m.position.x=b.x+.85*Math.sin(k/2.6*Math.PI*2)*env;m.position.y=b.y+.08*Math.sin(k*7)*env;m.position.z=b.z+.3*env;m.scale.x=Math.cos(k/2.6*Math.PI*2)<0&&env>.2?-1:1;m.rotation.z=.12*Math.sin(k*10)*env}
+ if(id==='pill'&&k<1.1){const q=Math.sin(k/1.1*Math.PI);m.position.y=b.y+.3*Math.abs(Math.sin(k/1.1*Math.PI*2))*(1-k/1.1);m.rotation.z=Math.PI*2*Math.min(1,k/.9);m.position.z=b.z+.1*q}
+ if(id==='walkman'){if(k<.25){const q=Math.sin(k/.25*Math.PI);m.scale.set(1-.05*q,1-.05*q,1);m.position.z=b.z-.03*q}
+  if(snapMat.map!==nextTex){snapMat.map=nextTex;snapMat.needsUpdate=true}snapMat.opacity=k<.1?0:k<.3?(k-.1)/.2:k<4?1:Math.max(0,1-(k-4)/.5)}
+}};
+
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loop=nw=>{
+ const demo=!touched&&!reduce,tt=(nw-t0)/1000;
+ if(demo){cur.tx=.5+.28*Math.sin(tt*.7);cur.ty=.5+.22*Math.sin(tt*1.1+1);cur.in=true}
+ const target=cur.in?(cur.down?1:demo?.5:.62):0;
+ const k=cur.down?.5:.32;cur.x+=(cur.tx-cur.x)*k;cur.y+=(cur.ty-cur.y)*k;cur.s+=(target-cur.s)*.16;
+ if(cur.in&&cur.s>.05&&!demo){if(!last||Math.hypot(cur.x-last.x,(cur.y-last.y)*ASP)>.018){last={x:cur.x,y:cur.y,s:cur.s*.9};trail.push(last);if(trail.length>N-1)trail.shift()}}else last=null;
+ const dec=soft?.955:.9;for(const p of trail)p.s*=dec;while(trail.length&&trail[0].s<.01)trail.shift();
+ for(let i=0;i<N;i++)pts[i].set(0,0,0);
+ trail.forEach((p,i)=>pts[i].set(p.x,p.y,Math.min(p.s,.95)));pts[N-1].set(cur.x,cur.y,Math.min(cur.s,.97));
+ S.rad.value=cur.down?.09:.075;S.depth.value=(soft?1:.8)*.45;   /* 눌림 효과 약하게(예전 .12/.1, 깊이 x1) */
+ if(!rot.drag){
+  if(rot.flipping){rot.y+=(rot.ty-rot.y)*.12;rot.x+=(0-rot.x)*.12;if(Math.abs(rot.ty-rot.y)<.002)rot.flipping=false}
+  else{rot.y+=rot.vy;rot.x+=rot.vx;rot.vy*=.94;rot.vx*=.9;
+   if(Math.abs(rot.vy)<.01){const snap=Math.round(rot.y/Math.PI)*Math.PI;rot.y+=(snap-rot.y)*.06}
+   rot.x+=(0-rot.x)*.06}}
+ const sway=demo?Math.sin(tt*.8)*.25:0;
+ const tiltY=(!rot.drag&&!demo)?rot.hx*.18:0,tiltX=(!rot.drag&&!demo)?-rot.hy*.14:0;
+ card.rotation.y=rot.y+sway+tiltY;card.rotation.x=rot.x+tiltX+(demo?Math.sin(tt*.6)*.08:0);
+ card.position.y=Math.sin(tt*1.2)*.04;
+ S.sheen.value=.7+card.rotation.y*.6-card.rotation.x*.4;
+ animate(nw/1000);
+ renderer.render(scene,cam);requestAnimationFrame(loop)};
+fit();requestAnimationFrame(loop);
+}
+}
+</script>
+<script>
+{
+const fx=document.getElementById('fx'),g=fx.getContext('2d');
+const ps=[];let running=false;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);fx.width=innerWidth*d;fx.height=innerHeight*d;g.setTransform(d,0,0,d,0,0)};
+addEventListener('resize',size);size();
+const COLS=['#ffffff','#ffb3ec','#8ff3ff','#e2ff9e','#c2b5ff','#fff6a8'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sparkle=(r)=>{g.beginPath();g.moveTo(0,-r);g.quadraticCurveTo(0,0,r,0);g.quadraticCurveTo(0,0,0,r);g.quadraticCurveTo(0,0,-r,0);g.quadraticCurveTo(0,0,0,-r);g.fill()};
+const heart=(r)=>{g.beginPath();g.moveTo(0,r*.9);g.bezierCurveTo(-r*1.4,-r*.1,-r*.6,-r*1.2,0,-r*.4);g.bezierCurveTo(r*.6,-r*1.2,r*1.4,-r*.1,0,r*.9);g.fill()};
+const burst=(x,y,all,kind,cnt)=>{const n=cnt||(reduce?18:(all?60:80));
+ if(!kind)ps.push({ring:true,x,y,r:6,life:0,max:34});
+ for(let i=0;i<n;i++){const a=all?Math.random()*Math.PI*2:-Math.PI/2+(Math.random()-.5)*Math.PI*1.7,sp=(all?2:3)+Math.random()*(all?7:9);
+  ps.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-2,r:4+Math.random()*9,rot:Math.random()*6,vr:(Math.random()-.5)*.3,
+   gl:Math.random()<.5?'♪':'♫',t:kind==='heart'?1:kind==='note'?3:kind==='petal'?4:kind==='bubble'?5:Math.random()<.55?0:Math.random()<.6?1:2,c:kind==='petal'?(Math.random()<.5?'#ffb3ec':'#ffd6f4'):COLS[(Math.random()*COLS.length)|0],life:0,max:55+Math.random()*55})}
+ if(!running){running=true;requestAnimationFrame(step)}};
+const step=()=>{g.clearRect(0,0,innerWidth,innerHeight);
+ for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.life++;const k=1-p.life/p.max;if(k<=0){ps.splice(i,1);continue}
+  if(p.ring){p.r+=7;g.strokeStyle=`rgba(255,255,255,${k*.9})`;g.lineWidth=3*k+1;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.stroke();
+   g.strokeStyle=`rgba(143,243,255,${k*.6})`;g.beginPath();g.arc(p.x,p.y,p.r*.8,0,7);g.stroke();continue}
+  p.vy+=.16;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+  g.save();g.translate(p.x,p.y);g.rotate(p.rot);g.globalAlpha=Math.min(1,k*1.5);g.fillStyle=p.c;
+  g.shadowColor=p.c;g.shadowBlur=10;
+  if(p.t===3){g.font=`bold ${p.r*2.8}px sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(p.gl,0,0)}else if(p.t===0)sparkle(p.r*1.4);else if(p.t===1)heart(p.r*.8);else if(p.t===4){g.beginPath();g.ellipse(0,0,p.r*.9,p.r*.45,0,0,7);g.fill()}else if(p.t===5){g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=2;g.beginPath();g.arc(0,0,p.r*.8,0,7);g.stroke()}else{g.beginPath();g.arc(0,0,p.r*.45,0,7);g.fill()}
+  g.restore()}
+ if(ps.length)requestAnimationFrame(step);else{running=false;g.clearRect(0,0,innerWidth,innerHeight)}};
+window.__burst=burst;window.__kira=false;
+}
+</script>
+<script>window.XP_SONG={bpm:100,title:'I GIVE UP! — 敏感なMP3',len:104,prog:[[53,57,60,64],[52,55,59,62],[50,53,57,60],[48,52,55,59]],mel:[[3,-1,2,1,2,-1,0,-1],[2,-1,1,2,3,2,-1,-1],[1,2,3,-1,2,1,0,-1],[0,-1,1,-1,2,-1,-1,-1]]};</script>
+<script src="xp.js"></script>
+</body>
+</html>

@@ -211,8 +211,9 @@ const verify=()=>{if(crashed||!tiles.some(c=>c.on))return;crashed=true;
  const pop=()=>{const im=new Image();im.src='error.png';im.alt='';const w=Math.min(innerWidth*.6,170+Math.random()*150);
   im.style.cssText=`position:absolute;width:${w}px;left:${Math.random()*(innerWidth-w*.7)-w*.15}px;top:${Math.random()*(innerHeight-w*.45)-w*.1}px;box-shadow:3px 4px 0 rgba(0,0,0,.35);transform:scale(.6);transition:transform .08s`;
   box.appendChild(im);requestAnimationFrame(()=>{im.style.transform='scale(1)'})};
- const groups=[[1,0],[2,260],[4,150],[8,80],[16,45],[28,25]],gaps=[2000,1000,750,550,400,300];   // [개수, 개수 사이 간격ms], 묶음 사이 간격ms
- let t=0;groups.forEach(([n,dt],gi)=>{t+=gaps[gi];for(let i=0;i<n;i++)setTimeout(pop,t+i*dt*(0.7+Math.random()*.6));t+=n*dt});
+ // 2초 뒤 1개 → 1초 뒤 2·3개 → 그다음부터는 끊김 없이 쭉 빨라짐(간격이 매번 x0.87, 가장 빠를 때 25ms), 모두 59개
+ const times=[2000,3000,3260];let t=3260,dt=420;while(times.length<59){t+=dt*(times.length===3?1.8:1)*(0.85+Math.random()*.3);times.push(t);dt=Math.max(25,dt*.87)}
+ times.forEach(ms=>setTimeout(pop,ms));t=times[times.length-1];
  // 블루스크린 직전: 미디어 플레이어 창 닫기(작업표시줄 버튼도 사라짐)
  setTimeout(()=>{const w=document.getElementById('wmp');if(w)w.classList.add('closing');const tk=document.querySelector('#tbar .tk');if(tk)tk.style.visibility='hidden';
   setTimeout(()=>{if(w)w.style.display='none'},200)},t+250);
