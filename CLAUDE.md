@@ -47,7 +47,8 @@ python -m http.server 8000
 - 문지르면 모든 층이 말랑하게 눌림(셰이더, 눌린 자국은 서서히 복구). 아이콘·디카 위에서는 눌림 대신 손가락 커서
 - 잡아당기면 회전, 놓으면 관성 후 가까운 면(앞/뒤)으로 돌아옴. 마우스 위치 따라 살짝 기울어짐
 - 아이콘 클릭 반응: 다마고치 얼굴 바뀜 / CD 회전 / 외계인 눈 깜빡 / 로딩 게이지 차고 Complete! / 편지 하트 / 나비 날아갔다 옴 / 헤드셋 음표(소리 없음)
-- SENSITIVE 글자 사이 보라색 배경은 잘라냄(글자 사이로 카드 배경이 보임, 띠 바깥 별·하트·물방울은 그대로). src/cut_sensitive.py (원본 src/intermediate/sensitive_before_cut.png → site/sensitive.png, 손으로 지우는 곳은 keep[...]=0 줄)
+- SENSITIVE 글자 사이 보라색 배경은 잘라냄(글자 사이로 카드 배경이 보임, 띠 바깥 별·하트·물방울은 그대로). src/cut_sensitive.py (원본 src/intermediate/sensitive_before_cut.png → intermediate/sensitive_cut_noglow.png, 손으로 지우는 곳은 keep[...]=0 줄)
+  그 위에 I GIVE UP 처럼 글자 뒤 반짝이 빛번짐(연보라·분홍 반투명 + 반짝이 가루 + 하늘빛 별)으로 글자 사이를 살짝 채움: src/glow_sensitive.py → site/sensitive.png (번지는 정도 GROW, 진하기 A_MAX, 별 N_STAR, 가루 N_DUST). 빛번짐 없는 것: intermediate/sensitive_cut_noglow.png
 - SENSITIVE 글자는 계속 흔들림(index.html 의 wobble('sensitive',t), 동작 줄이기 설정이면 멈춤. 바꾸기 전: src/index_card1_before_wobble.html)
 - 디카 클릭: 화면 하얀 플래시 + 액정에 snap.jpg 3초
 - 위 문구(ぎゅっと押してみて, 안내)와 아래 버튼 4개는 사용자 요청으로 카드1·2 모두 삭제함(지금은 카드만 있음, 뒷면은 잡아 돌려서 봄). 삭제 전: src/index_card1_before_nobuttons.html, card2/src/index_before_nobuttons.html
