@@ -125,5 +125,7 @@ bg_blue_y2k_old.png / bg_purple_old.png(예전에 쓰던 배경)
 - claude.ai 아티팩트 "Y2K 카드 1·2" (slug ffc0cc56-b976-4475-8b02-69f251efe6dc) = 연결본. 예전 "꾹 눌러봐 Y2K", "카드2 ON REPEAT" 아티팩트는 연결 전 버전 그대로
 - record_video.py 는 디카 셔터 장면에서 카드2로 넘어가므로, 녹화하려면 손봐야 함
 - 연결본 흐름 영상: `python src/build_linked.py` 후 `node src/record_flow.js` → output/flow.mp4 (확인용: `node src/record_flow.js test 60,300`). Node 용 playwright + ffmpeg 필요.
-  순서: 카드1 → 카드 한 바퀴 돌리기 → 재생 → 나비·로딩창 아이콘 → 디카 → 카드2 → 칸 4개 체크 → VERIFY → 에러 → 창 닫힘 → 블루스크린 1.5초 후 끝. 9:16 1080x1920 30fps, 소리 없음
+  순서: 카드1 → 카드 한 바퀴 돌리기 → 나비·로딩창 아이콘 → 재생 → 다마고치 → 디카 → 카드2 → 칸 4개 체크 → VERIFY → 에러 → 창 닫힘 → 블루스크린 1.5초 후 끝. 9:16 1080x1920 30fps
+  커서: 윈도우 화살표, 버튼·아이콘·칸 위에서는 손가락(직접 그린 SVG, record_flow.js 의 ARROW/HAND). 블루스크린에서는 숨김
+  소리: 마우스 딸깍(누를 때·뗄 때) + 버튼 위에서 누르면 '톡' 버튼 소리. src/click_audio.py 가 직접 합성(무료) → 녹화 끝에 자동으로 영상에 합침. 크기는 VOL
   linked/ 를 메모리에서 고쳐(위치 훅 window.__rec) 띄우므로 서버가 따로 필요 없음. 인터넷에서 three.js 를 못 받는 곳이면 THREE_JS=three.min.js경로 를 붙여 실행
