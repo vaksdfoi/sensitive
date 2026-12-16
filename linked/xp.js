@@ -19,7 +19,9 @@ document.body.appendChild(tb);
 const clk=tb.querySelector('.clk');const tick=()=>{clk.textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})};tick();setInterval(tick,10000);
 // ---------- 플레이어: 노래 소리는 없고 '재생되는 모션'만 (재생/일시정지 버튼, 재생바, 시간) ----------
 const wmp=document.getElementById('wmp');if(!wmp)return;
-const S=window.XP_SONG||{};const TITLE=S.title||'Y2K',LEN=S.len||96;
+// 다른 카드로 넘어가도 플레이어 내용 유지: 넘어갈 때(__goCard) 곡·위치·재생 상태를 window.name 에 적어 두고, 도착한 쪽이 이어서 보여 줌
+const KEY='__xpwmp:';let carried=null;try{if(window.name.indexOf(KEY)===0){carried=JSON.parse(window.name.slice(KEY.length));window.name=''}}catch(e){}
+const S=(carried&&carried.song)||window.XP_SONG||{};const TITLE=S.title||'Y2K',LEN=S.len||96;
 // 재생바 밑 곡 정보(XP_SONG.sub 가 있을 때만): 재생 누르면 뜸
 let sub=null;if(S.sub){sub=document.createElement(S.subUrl?'a':'span');sub.className='sub';sub.textContent=S.sub;
  if(S.subUrl){sub.href=S.subUrl;sub.target='_blank';sub.rel='noopener'}wmp.querySelector('.wb').appendChild(sub)}
@@ -33,5 +35,8 @@ const play=()=>{if(playing)return;playing=true;startT=now();wmp.classList.add('p
 const pause=()=>{if(!playing)return;played+=now()-startT;playing=false;wmp.classList.remove('playing');bplay.setAttribute('aria-label','再生');ui()};
 const stop=()=>{pause();played=0;ui()};
 bplay.addEventListener('click',()=>playing?pause():play());bstop.addEventListener('click',stop);
+window.__xpSave=()=>{const pos=playing?played+(now()-startT):played;if(!playing&&pos<=0)return;
+ try{window.name=KEY+JSON.stringify({song:{title:TITLE,len:LEN,sub:S.sub||'',subUrl:S.subUrl||''},pos:pos%LEN,playing})}catch(e){}};
+if(carried){played=(+carried.pos||0)+(carried.playing?.5:0);if(carried.playing)play()}
 ui();
 })();

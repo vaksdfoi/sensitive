@@ -31,7 +31,7 @@ src/
   embed_layers.py  layers.json 을 index.html 에 다시 넣는 스크립트
   record_video.py  페이지를 9:16 MP4로 녹화하는 스크립트
   fonts/         Audiowide.ttf
-output/          최근 영상(Y2K_card_interaction.mp4: 예전 버전, SENSITIVE·액정색 바뀌기 전), 평면 미리보기
+output/          영상 flow.mp4(카드1→2→블루스크린), 전체 화면 이미지 card1/card2_full_pc.png·_phone.png, 예전 영상 Y2K_card_interaction.mp4, 평면 미리보기
 ```
 
 ## 페이지 미리보기
@@ -57,6 +57,7 @@ python -m http.server 8000
   - 미디어 플레이어 창(#wmp): wmp/top.png(제목줄·메뉴) + 가운데 검정 화면에 카드 + wmp/bot.png(조작부). 원본 src/uploads/wmp_window.jpg, 조각은 src/make_wmp_and_desk.py 앞부분
   - 재생 버튼: 소리 없음(사용자 요청으로 노래 뺌). 재생/일시정지 버튼 모양, 재생바 손잡이 이동, 윗줄 '再生中: 곡이름 시간'만 나옴. 곡 이름·길이는 각 index.html 의 window.XP_SONG (title, len)
   - 재생 누르면 재생바 밑(볼륨 오른쪽)에 곡 정보 'Sensitive - Clark Rainbow' 가 뜸(카드1만. XP_SONG 의 sub 글자, subUrl 누르면 YouTube Music 채널 새 탭). 카드2는 sub 가 없어 안 뜸. 위치는 xp.css 의 #wmp .sub
+  - 카드를 넘어가도 플레이어 내용 유지: 넘어갈 때(__goCard 안 window.__xpSave) 곡·재생 위치·재생 상태를 window.name 에 적고, 도착한 쪽 xp.js 가 이어서 재생·표시(카드1 곡이 카드2에서도 계속). 재생 안 했으면 각 카드 자기 곡. 새로고침하면 원래대로. 넣기 전: src/xp_before_carry.js
   - 플레이어 화면(카드 뒤)은 회색 #8a8a8a (xp.css). 창 크기는 xp.css 의 #wmp width (지금 min(78vw,470px,화면높이 기준 x0.78), 예전 min(96vw,600px,..)). 창 속 카드 둘레 여백은 index.html fit() 의 CH*1.2, CW*1.28 (예전 1.3/1.4, 작을수록 카드가 큼)
   - 카드1만: 스티커 캐릭터 5명(site/girls/g0~4.png, 원본 src/uploads/girls_stickers.jpg, 오린 것 src/intermediate/girls/)이 바탕화면 위를 돌아다님. 화면 끝(작업표시줄 위)과 서로에게 부딪히면 튕김. 플레이어 창 뒤로 지나감. site/girls.js (크기 S, 속도 sp)
   - 에러 창은 플레이어 창 뒤, 바탕화면 위에 뜸. 블루스크린 0.65초 전에 플레이어 창이 닫힘(살짝 작아지며 사라짐, 작업표시줄 버튼도 없어짐) → 바탕·작업표시줄이 블루스크린으로 바뀜. card2/site/index.html 의 verify() 끝부분
@@ -127,5 +128,6 @@ bg_blue_y2k_old.png / bg_purple_old.png(예전에 쓰던 배경)
 - 연결본 흐름 영상: `python src/build_linked.py` 후 `node src/record_flow.js` → output/flow.mp4 (확인용: `node src/record_flow.js test 60,300`). Node 용 playwright + ffmpeg 필요.
   순서: 카드1 → 카드 한 바퀴 돌리기 → 나비·로딩창 아이콘 → 재생 → 다마고치 → 디카 → 카드2 → 칸 4개 체크 → VERIFY → 에러 → 창 닫힘 → 블루스크린 1.5초 후 끝. 9:16 1080x1920 30fps
   커서: 윈도우 화살표, 버튼·아이콘·칸 위에서는 손가락(직접 그린 SVG, record_flow.js 의 ARROW/HAND). 블루스크린에서는 숨김
-  소리: 마우스 딸깍(누를 때·뗄 때) + 버튼 위에서 누르면 '톡' 버튼 소리. src/click_audio.py 가 직접 합성(무료) → 녹화 끝에 자동으로 영상에 합침. 크기는 VOL
+  소리: 마우스 딸깍(누를 때·뗄 때) + 버튼 위에서 누르면 '톡' 버튼 소리 + 에러 창 뜰 때마다 '띠-동'. src/click_audio.py 가 직접 합성(무료) → 녹화 끝에 자동으로 영상에 합침. 크기는 VOL(2번째 영상보다 약 40% 작게)
+  페이지 자체에는 소리 없음(영상에만)
   linked/ 를 메모리에서 고쳐(위치 훅 window.__rec) 띄우므로 서버가 따로 필요 없음. 인터넷에서 three.js 를 못 받는 곳이면 THREE_JS=three.min.js경로 를 붙여 실행

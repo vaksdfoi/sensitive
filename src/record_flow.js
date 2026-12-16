@@ -12,7 +12,7 @@ const TEST=process.argv[2]==='test',TESTF=new Set(TEST?(process.argv[3]||'').spl
 const HOOK=`window.__rec={pos:id=>toScreen(meshes[id]),
  px:(x,y)=>{const v=new THREE.Vector3(x*PXU-CW/2,CH/2-y*PXU,ZF);card.localToWorld(v);v.project(cam);const r=cv.getBoundingClientRect();return[r.left+(v.x+1)/2*r.width,r.top+(1-v.y)/2*r.height]},
  lay:LAY,on:()=>typeof tiles!=='undefined'?tiles.filter(c=>c.on).length:0};`;
-const patch=s=>{const a="LAY.icons.forEach(L=>{meshes[L.id].userData.fileBase=L.file});";if(!s.includes(a))throw 'hook';return s.replace(a,a+HOOK)};
+const patch=s=>{const a="LAY.icons.forEach(L=>{meshes[L.id].userData.fileBase=L.file});";if(!s.includes(a))throw 'hook';s=s.replace(a,a+HOOK);return s.replace('const pop=()=>{','const pop=()=>{window.__popN=(window.__popN||0)+1;')};
 // 진짜 마우스 같은 커서(윈도우 화살표 / 버튼 위에서는 손가락). 그림은 직접 그린 SVG
 const ARROW=`<svg xmlns="http://www.w3.org/2000/svg" width="24" height="34" viewBox="-0.5 -0.5 13 19.5"><defs><filter id="s" x="-30%" y="-30%" width="180%" height="160%"><feDropShadow dx="1.1" dy="1.1" stdDeviation=".55" flood-opacity=".45"/></filter></defs><path filter="url(#s)" d="M0 0V16.2L3.9 12.5L6.4 18.3L8.9 17.2L6.4 11.6H11.6Z" fill="#fff" stroke="#000" stroke-width=".9" stroke-linejoin="round"/></svg>`;
 const HAND=`<svg xmlns="http://www.w3.org/2000/svg" width="28" height="34" viewBox="0 -0.5 17.5 21.5"><defs><filter id="s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="1.1" dy="1.1" stdDeviation=".55" flood-opacity=".45"/></filter></defs><g filter="url(#s)" stroke="#000" stroke-width=".85" stroke-linejoin="round" stroke-linecap="round"><path fill="#fff" d="M5.2 1.6C5.2 .3 7.6 .3 7.6 1.6V8.2C7.6 7 10 7 10 8.4V9.2C10 8 12.4 8 12.4 9.5V10.1C12.4 9 14.8 9 14.8 10.6V15.6C14.8 17.2 14.1 18.2 13.4 19.2V20.6H5.6V19.4C4.8 18.6 3.9 17.4 3.2 16.2L.9 12.6C.2 11.5 1.6 10.3 2.6 11.2L5.2 13.6Z"/><path fill="none" d="M7.6 8.2V12.4M10 9.2V12.4M12.4 10.1V12.4"/></g></svg>`;
@@ -27,7 +27,7 @@ const INIT=`addEventListener('DOMContentLoaded',()=>{
  addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;localStorage.setItem('__cur',cx+','+cy);put()},true);
 });
 // CSS 애니메이션·트랜지션을 가짜 시계에 맞춰 한 프레임씩 진행 + 커서 모양 갱신
-window.__step=()=>{const t=performance.now();for(const a of document.getAnimations()){if(a.__t0==null){a.__t0=t;a.pause()}a.currentTime=t-a.__t0}if(window.__curPut)window.__curPut()};`;
+window.__step=()=>{const t=performance.now();for(const a of document.getAnimations()){if(a.__t0==null){a.__t0=t;a.pause()}a.currentTime=t-a.__t0}if(window.__curPut)window.__curPut();return window.__popN||0};`;
 (async()=>{
  fs.mkdirSync(OUT,{recursive:true});
  const b=await chromium.launch({args:['--enable-webgl','--ignore-gpu-blocklist','--use-angle=swiftshader']});
@@ -45,9 +45,10 @@ window.__step=()=>{const t=performance.now();for(const a of document.getAnimatio
  await pg.clock.pauseAt(await pg.evaluate(()=>Date.now())+300);await pg.clock.runFor(600);
  let ff=null;
  if(!TEST)ff=spawn('ffmpeg',['-y','-loglevel','error','-f','image2pipe','-framerate','30','-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-movflags','+faststart',path.join(OUT,'flow.mp4')],{stdio:['pipe','inherit','inherit']});
- const st={f:0,acc:0,mx:270,my:1000};
+ const st={f:0,acc:0,mx:270,my:1000,pop:0};const SND=[];   // 소리 넣을 때: [프레임, 종류]  mdown/mup = 마우스 딸깍, button = 버튼 눌림, error = 에러 창
  const frame=async()=>{st.acc+=1000/30;const ms=Math.floor(st.acc);st.acc-=ms;await pg.clock.runFor(ms);
-  await pg.evaluate(()=>window.__step&&window.__step()).catch(()=>{});
+  const pn=await pg.evaluate(()=>window.__step?window.__step():0).catch(()=>0);
+  if(pn<st.pop)st.pop=0;for(;st.pop<pn;st.pop++)SND.push([st.f,'error']);      // 에러 창이 뜬 프레임마다 에러 소리
   const shot=TEST?(TESTF.has(st.f)?await pg.screenshot({type:'jpeg',quality:92}):null):await pg.screenshot({type:'jpeg',quality:92});
   if(shot&&TEST)fs.writeFileSync(path.join(OUT,`test_${st.f}.jpg`),shot);
   if(shot&&ff&&!ff.stdin.write(shot))await new Promise(r=>ff.stdin.once('drain',r));st.f++};
@@ -55,7 +56,6 @@ window.__step=()=>{const t=performance.now();for(const a of document.getAnimatio
  const move=async(x,y,n)=>{const x0=st.mx,y0=st.my;for(let i=1;i<=n;i++){const t=i/n,e=t*t*(3-2*t);await pg.mouse.move(x0+(x-x0)*e,y0+(y-y0)*e);await frame()}st.mx=x;st.my=y};
  const drag=async(pts,n)=>{const seg=pts.length-1;for(let i=1;i<=n;i++){const t=i/n*seg,k=Math.min(Math.floor(t),seg-1),u=t-k,e=u*u*(3-2*u);
   const x=pts[k][0]+(pts[k+1][0]-pts[k][0])*e,y=pts[k][1]+(pts[k+1][1]-pts[k][1])*e;await pg.mouse.move(x,y);await frame()}[st.mx,st.my]=pts[pts.length-1]};
- const SND=[];   // 소리 넣을 때: [프레임, 종류]  mdown/mup = 마우스 딸깍, button = 버튼 눌림 소리
  const isHand=()=>pg.evaluate(()=>{window.__step&&window.__step();return !!window.__hand}).catch(()=>false);
  const click=async after=>{const h=await isHand();SND.push([st.f,'mdown']);await pg.mouse.down();await hold(3);
   SND.push([st.f,'mup']);if(h)SND.push([st.f,'button']);await pg.mouse.up();await hold(after||0)};

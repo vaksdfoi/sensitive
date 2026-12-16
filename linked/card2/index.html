@@ -75,7 +75,7 @@ const x=document.getElementById('xfade');
 if(location.hash==='#flash'){x.style.transition='none';x.classList.add('on');
  requestAnimationFrame(()=>requestAnimationFrame(()=>{x.style.transition='opacity .45s ease';x.classList.remove('on');try{history.replaceState(null,'',location.pathname)}catch(e){}}))}
 let going=false;
-window.__goCard=(url,delay)=>{if(going)return;going=true;setTimeout(()=>{x.classList.add('on');setTimeout(()=>{location.href=url+'#flash'},230)},delay)};
+window.__goCard=(url,delay)=>{if(going)return;going=true;setTimeout(()=>{x.classList.add('on');setTimeout(()=>{if(window.__xpSave)window.__xpSave();location.href=url+'#flash'},230)},delay)};
 }
 </script>
 
